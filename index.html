@@ -1,0 +1,360 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Chocolates Para Ti - En Busca del Crecimiento</title>
+    <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/css/bootstrap.min.css" rel="stylesheet">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.2/css/all.min.css">
+    <style>
+        /* Estilos personalizados */
+        body { font-family: 'Arial', sans-serif; }
+        .hero-section {
+            background: url('https://via.placeholder.com/1920x600/5A3F3F/FFFFFF?text=Fábrica+Chocolates+Para+Ti') no-repeat center center;
+            background-size: cover;
+            color: white;
+            padding: 100px 0;
+            position: relative;
+        }
+        .navbar-custom { background-color: rgba(90, 63, 63, 0.9); }
+        .btn-choc { background-color: #5A3F3F; border-color: #5A3F3F; color: white; }
+        .btn-choc:hover { background-color: #795757; border-color: #795757; color: white; }
+        .floating-button {
+            position: fixed;
+            right: 20px;
+            bottom: 20px;
+            z-index: 1000;
+        }
+        .product-card { transition: transform 0.3s ease; }
+        .product-card:hover { transform: translateY(-5px); box-shadow: 0 4px 8px rgba(0,0,0,0.1); }
+    </style>
+</head>
+<body data-lang="es">
+
+    <div class="floating-button">
+        <a href="https://wa.me/591XXXXXXXX" target="_blank" class="btn btn-success btn-lg rounded-circle shadow mb-2" data-bs-toggle="tooltip" title="¡Hablemos por WhatsApp!">
+            <i class="fab fa-whatsapp"></i>
+        </a>
+        <button class="btn btn-warning btn-lg rounded-circle shadow" type="button" data-bs-toggle="offcanvas" data-bs-target="#carritoOffcanvas" aria-controls="carritoOffcanvas" title="Ver Carrito">
+            <i class="fas fa-shopping-cart"></i> (<span id="cart-count">0</span>)
+        </button>
+    </div>
+
+    <nav class="navbar navbar-expand-lg navbar-dark sticky-top navbar-custom">
+        <div class="container">
+            <a class="navbar-brand" href="#">Chocolates Para Ti</a>
+            <button class="navbar-toggler" type="button" data-bs-toggle="collapse" data-bs-target="#navbarNav" aria-controls="navbarNav" aria-expanded="false" aria-label="Toggle navigation">
+                <span class="navbar-toggler-icon"></span>
+            </button>
+            <div class="collapse navbar-collapse" id="navbarNav">
+                <ul class="navbar-nav me-auto mb-2 mb-lg-0">
+                    <li class="nav-item"><a class="nav-link" href="#sobre-nosotros">Sobre Nosotros</a></li>
+                    <li class="nav-item"><a class="nav-link" href="#productos">Productos (E-commerce)</a></li>
+                    <li class="nav-item"><a class="nav-link" href="#estrategia">Estrategia de Crecimiento</a></li>
+                    <li class="nav-item"><a class="nav-link" href="#contacto">Contacto</a></li>
+                    <li class="nav-item"><a class="nav-link" href="#productos">Novedades</a></li>
+                </ul>
+                <form class="d-flex me-3">
+                    <input class="form-control me-2" type="search" placeholder="Buscar productos..." aria-label="Search">
+                </form>
+                <button class="btn btn-outline-light me-2" id="lang-switch-btn" data-lang-target="en">English</button>
+                <a href="mailto:info@chocolatesparati.com" class="btn btn-outline-light"><i class="fas fa-envelope me-1"></i> Correo</a>
+                <a href="tel:+591XXXXXXXX" class="btn btn-outline-light ms-2"><i class="fas fa-phone me-1"></i> Llamar</a>
+            </div>
+        </div>
+    </nav>
+
+    <header class="hero-section text-center">
+        <div class="container">
+            <h1>Calidad, Sabor y Tradición Boliviana</h1>
+            <p class="lead">Desde 1989, la innovación y la calidad son nuestra esencia. ¡Ahora en busca del crecimiento!</p>
+            <a href="#productos" class="btn btn-lg btn-choc mt-3">Ver Productos Premium</a>
+            <a href="#" class="btn btn-lg btn-outline-light mt-3 ms-3" download="CatalogoChocolatesParaTi.pdf">
+                <i class="fas fa-download me-1"></i> Catálogo de Precios (PDF)
+            </a>
+        </div>
+    </header>
+
+    <section id="sobre-nosotros" class="py-5">
+        <div class="container">
+            <h2 class="text-center mb-4">Sobre Chocolates Para Ti 🇧🇴</h2>
+            <div class="row">
+                <div class="col-lg-8 mx-auto">
+                    <p>**SOLUR SRL**, propietaria de **Chocolates Para Ti**, es una empresa familiar boliviana nacida en 1989 en Sucre. Nos destacamos por la **innovación tecnológica** (con máquinas diseñadas internamente), la **estandarización de la calidad**, y una estrategia de **diferenciación** orientada a consumidores que buscan la excelencia. Hemos logrado posicionarnos como líderes frente a la competencia local.</p>
+                    <p>Hoy, nuestro enfoque se centra en la expansión sostenible: **consolidar mercados internos** (Santa Cruz, La Paz, Cochabamba) y **explorar oportunidades internacionales** (especialmente en EE. UU.), manteniendo siempre nuestra promesa de calidad premium.</p>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <hr>
+
+    <section id="productos" class="py-5 bg-light">
+        <div class="container">
+            <h2 class="text-center mb-5">Nuestra Colección Premium (E-commerce)</h2>
+            <div class="row row-cols-1 row-cols-md-3 g-4" id="product-list">
+                </div>
+            <div class="text-center mt-5">
+                <h3 class="mb-3">¡Únete al Club del Chocolate Para Ti!</h3>
+                <p>Regístrate en nuestro **Programa de Membresía** y obtén **descuentos exclusivos**, regalos en tu cumpleaños y envíos gratuitos a partir de Bs. 200.</p>
+                <button class="btn btn-lg btn-choc" data-bs-toggle="modal" data-bs-target="#membershipModal">Inscribirme Ahora</button>
+            </div>
+        </div>
+    </section>
+
+    <hr>
+
+    <section id="estrategia" class="py-5">
+        <div class="container">
+            <h2 class="text-center mb-5">Nuestra Ruta de Crecimiento Sostenible</h2>
+            <div class="row">
+                <div class="col-md-4 mb-4">
+                    <div class="card h-100 p-3 shadow-sm">
+                        <div class="card-body">
+                            <h5 class="card-title text-center"><i class="fas fa-bullhorn me-2"></i> Marketing Digital</h5>
+                            <p class="card-text">Posicionamos "**chocolates bolivianos premium**" y nuestra marca en buscadores (SEO/SEM). Campañas de redes sociales con enlaces directos a este e-commerce.</p>
+                        </div>
+                    </div>
+                </div>
+                <div class="col-md-4 mb-4">
+                    <div class="card h-100 p-3 shadow-sm">
+                        <div class="card-body">
+                            <h5 class="card-title text-center"><i class="fas fa-seedling me-2"></i> Innovación y Clientes</h5>
+                            <p class="card-text">Exploración de productos dietéticos/bajos en calorías. Programa de membresía con descuentos y **newsletter** de lanzamientos (Fidelización).</p>
+                        </div>
+                    </div>
+                </div>
+                <div class="col-md-4 mb-4">
+                    <div class="card h-100 p-3 shadow-sm">
+                        <div class="card-body">
+                            <h5 class="card-title text-center"><i class="fas fa-globe me-2"></i> Expansión Global</h5>
+                            <p class="card-text">Sitio web bilingüe (**Español/Inglés**), búsqueda de certificaciones de calidad internacional (ej. Comercio Justo) y alianzas con marketplaces (Amazon).</p>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <hr>
+
+    <section id="contacto" class="py-5 bg-light">
+        <div class="container">
+            <h2 class="text-center mb-5">Hablemos de Crecimiento</h2>
+            <div class="row">
+                <div class="col-lg-6 mb-4">
+                    <h3>Información de Contacto</h3>
+                    <p><i class="fas fa-map-marker-alt me-2"></i> Sucre, Bolivia</p>
+                    <p><i class="fas fa-envelope me-2"></i> info@chocolatesparati.com</p>
+                    <p><i class="fas fa-phone me-2"></i> +591 XXXXXXXX</p>
+                    <p class="mt-4">Mantente informado sobre nuevos lanzamientos y promociones suscribiéndote a nuestro **Newsletter**.</p>
+                </div>
+                <div class="col-lg-6">
+                    <h3>Formulario de Cotización / Contacto</h3>
+                    <form>
+                        <div class="mb-3">
+                            <label for="nombre" class="form-label">Nombre</label>
+                            <input type="text" class="form-control" id="nombre" required>
+                        </div>
+                        <div class="mb-3">
+                            <label for="email" class="form-label">Correo Electrónico (Para Newsletter)</label>
+                            <input type="email" class="form-control" id="email" required>
+                        </div>
+                        <div class="mb-3">
+                            <label for="mensaje" class="form-label">Mensaje / Pedido de Cotización (Grandes Pedidos)</label>
+                            <textarea class="form-control" id="mensaje" rows="3" required></textarea>
+                        </div>
+                        <button type="submit" class="btn btn-choc">Enviar Consulta</button>
+                    </form>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <footer class="bg-dark text-white py-4">
+        <div class="container text-center">
+            <p>&copy; 2025 Chocolates Para Ti. Todos los derechos reservados. | SOLUR SRL.</p>
+        </div>
+    </footer>
+
+    <div class="offcanvas offcanvas-end" tabindex="-1" id="carritoOffcanvas" aria-labelledby="carritoOffcanvasLabel">
+        <div class="offcanvas-header">
+            <h5 class="offcanvas-title" id="carritoOffcanvasLabel">Tu Carrito de Compras</h5>
+            <button type="button" class="btn-close" data-bs-dismiss="offcanvas" aria-label="Close"></button>
+        </div>
+        <div class="offcanvas-body">
+            <div id="cart-items">
+                <p class="text-muted" id="empty-cart-message">El carrito está vacío.</p>
+            </div>
+            <h5 class="mt-4">Total: <span id="cart-total">Bs. 0.00</span></h5>
+            <p class="text-success small">¡Envío gratuito a partir de Bs. 200!</p>
+            <button class="btn btn-lg btn-warning w-100 mt-3" onclick="checkout()">
+                <i class="fas fa-lock me-2"></i> Pagar de Forma Segura
+            </button>
+        </div>
+    </div>
+
+    <div class="modal fade" id="membershipModal" tabindex="-1" aria-labelledby="membershipModalLabel" aria-hidden="true">
+      <div class="modal-dialog">
+        <div class="modal-content">
+          <div class="modal-header">
+            <h5 class="modal-title" id="membershipModalLabel">Inscripción al Club del Chocolate</h5>
+            <button type="button" class="btn-close" data-bs-dismiss="modal" aria-label="Close"></button>
+          </div>
+          <div class="modal-body">
+            <p>Completa tus datos para recibir descuentos exclusivos y el **newsletter**.</p>
+            <form>
+                <div class="mb-3">
+                    <label for="member-name" class="form-label">Nombre Completo</label>
+                    <input type="text" class="form-control" id="member-name" required>
+                </div>
+                <div class="mb-3">
+                    <label for="member-email" class="form-label">Correo Electrónico</label>
+                    <input type="email" class="form-control" id="member-email" required>
+                </div>
+                <div class="mb-3">
+                    <label for="member-dob" class="form-label">Fecha de Nacimiento (Para Regalo)</label>
+                    <input type="date" class="form-control" id="member-dob">
+                </div>
+                <button type="submit" class="btn btn-choc">Finalizar Inscripción</button>
+            </form>
+          </div>
+        </div>
+      </div>
+    </div>
+
+
+    <script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/js/bootstrap.bundle.min.js"></script>
+
+    <script>
+        // =================================================================
+        // SIMULACIÓN DE GESTIÓN DE DATOS (CARRITO DE COMPRAS CON JAVASCRIPT)
+        // =================================================================
+
+        let cart = [];
+        const products = [
+            { id: 1, name: 'Bombones de Almendra Premium', price: 45.00, img: 'https://via.placeholder.com/400x300?text=Bombones+Almendra', isNew: true },
+            { id: 2, name: 'Barra de Chocolate 70% Cacao', price: 30.00, img: 'https://via.placeholder.com/400x300?text=Barra+70+Cacao', isNew: false },
+            { id: 3, name: 'Chocolate Dietético (Stevia)', price: 35.00, img: 'https://via.placeholder.com/400x300?text=Chocolate+Dietético', isNew: true },
+        ];
+
+        // 1. Cargar productos en la sección de E-commerce
+        function renderProducts() {
+            const productList = document.getElementById('product-list');
+            productList.innerHTML = products.map(product => `
+                <div class="col">
+                    <div class="card h-100 product-card">
+                        <img src="${product.img}" class="card-img-top" alt="${product.name}">
+                        <div class="card-body">
+                            <h5 class="card-title">${product.name}</h5>
+                            <p class="card-text">Un sabor y textura inigualables, fieles a nuestra tradición.</p>
+                            ${product.isNew ? '<span class="badge bg-warning text-dark mb-2">¡Novedad!</span>' : ''}
+                            <h4 class="text-danger">Bs. ${product.price.toFixed(2)}</h4>
+                            <p class="small text-muted">Precio por unidad. Pregunte por cotización para grandes pedidos.</p>
+                            <button class="btn btn-choc w-100 mt-2" onclick="addToCart(${product.id})">
+                                <i class="fas fa-cart-plus me-1"></i> Añadir al Carrito
+                            </button>
+                        </div>
+                    </div>
+                </div>
+            `).join('');
+        }
+
+        // 2. Añadir producto al carrito (Gestión de Datos)
+        function addToCart(productId) {
+            const product = products.find(p => p.id === productId);
+            const existingItem = cart.find(item => item.id === productId);
+
+            if (existingItem) {
+                existingItem.quantity++;
+            } else {
+                cart.push({ ...product, quantity: 1 });
+            }
+
+            renderCart();
+            updateCartCount();
+        }
+
+        // 3. Renderizar el Offcanvas del Carrito
+        function renderCart() {
+            const cartItemsContainer = document.getElementById('cart-items');
+            const cartTotalElement = document.getElementById('cart-total');
+            const emptyMessage = document.getElementById('empty-cart-message');
+
+            if (cart.length === 0) {
+                cartItemsContainer.innerHTML = '';
+                emptyMessage.style.display = 'block';
+                cartTotalElement.textContent = 'Bs. 0.00';
+                return;
+            }
+
+            emptyMessage.style.display = 'none';
+
+            let total = 0;
+            const itemsHtml = cart.map(item => {
+                const subtotal = item.price * item.quantity;
+                total += subtotal;
+                return `
+                    <div class="d-flex justify-content-between align-items-center mb-2 border-bottom pb-2">
+                        <span>**${item.quantity}** x ${item.name}</span>
+                        <span>Bs. ${subtotal.toFixed(2)}</span>
+                    </div>
+                `;
+            }).join('');
+
+            cartItemsContainer.innerHTML = itemsHtml;
+            cartTotalElement.textContent = `Bs. ${total.toFixed(2)}`;
+        }
+
+        // 4. Actualizar contador del carrito
+        function updateCartCount() {
+            const count = cart.reduce((sum, item) => sum + item.quantity, 0);
+            document.getElementById('cart-count').textContent = count;
+        }
+
+        // 5. Simulación de Checkout (Pasarela de Pago Segura)
+        function checkout() {
+            if (cart.length === 0) {
+                alert('El carrito está vacío. Añade productos para continuar.');
+                return;
+            }
+            alert(`Procesando pago seguro de Bs. ${document.getElementById('cart-total').textContent.replace('Bs. ', '')}. ¡Gracias por tu compra!`);
+            // Lógica para vaciar el carrito después de una compra real simulada
+            cart = [];
+            renderCart();
+            updateCartCount();
+            // Cerrar el offcanvas
+            const offcanvas = bootstrap.Offcanvas.getInstance(document.getElementById('carritoOffcanvas'));
+            if (offcanvas) offcanvas.hide();
+        }
+
+        // 6. Funcionalidad de Idioma (Expansión Internacional)
+        document.getElementById('lang-switch-btn').addEventListener('click', function() {
+            const currentLang = document.body.getAttribute('data-lang');
+            const newLang = currentLang === 'es' ? 'en' : 'es';
+            document.body.setAttribute('data-lang', newLang);
+
+            // SIMULACIÓN DE CAMBIO DE TEXTO
+            alert(`Cambiando el sitio a ${newLang === 'en' ? 'Inglés' : 'Español'}. (En un sitio real, todos los textos serían traducidos).`);
+
+            if (newLang === 'en') {
+                this.textContent = 'Español';
+                this.setAttribute('data-lang-target', 'es');
+                document.title = 'Chocolates Para Ti - Seeking Growth Options';
+            } else {
+                this.textContent = 'English';
+                this.setAttribute('data-lang-target', 'en');
+                document.title = 'Chocolates Para Ti - En Busca del Crecimiento';
+            }
+        });
+
+        // Inicializar
+        document.addEventListener('DOMContentLoaded', () => {
+            renderProducts();
+            // Inicializar tooltips de Bootstrap
+            const tooltipTriggerList = document.querySelectorAll('[data-bs-toggle="tooltip"]')
+            const tooltipList = [...tooltipTriggerList].map(tooltipTriggerEl => new bootstrap.Tooltip(tooltipTriggerEl))
+        });
+    </script>
+</body>
+</html>
